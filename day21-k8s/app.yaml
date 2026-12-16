@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cercy-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cercy-app
+  template:
+    metadata:
+      labels:
+        app: cercy-app
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cercy-app-svc
+spec:
+  selector:
+    app: cercy-app
+  ports:
+    - port: 80
+      targetPort: 80
