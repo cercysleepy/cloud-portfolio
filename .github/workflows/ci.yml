@@ -1,0 +1,27 @@
+name: Cloud Portfolio CI
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive
+
+      - name: Validate Day 18 Terraform
+        working-directory: day18-terraform-ec2
+        run: |
+          terraform init -backend=false
+          terraform validate
+
+      - name: Build Day 16 Docker image
+        run: docker build -t cercy-web:ci ./day16-docker
