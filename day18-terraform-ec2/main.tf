@@ -40,6 +40,7 @@ resource "aws_security_group" "web_sg" {
   vpc_id      = data.aws_vpc.cercy_vpc.id
 
   ingress {
+    description = "Allow public HTTP traffic"
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
@@ -47,6 +48,7 @@ resource "aws_security_group" "web_sg" {
   }
 
   egress {
+    description = "Allow outbound package downloads"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
@@ -60,6 +62,14 @@ resource "aws_instance" "web" {
   subnet_id                   = data.aws_subnet.public.id
   vpc_security_group_ids      = [aws_security_group.web_sg.id]
   associate_public_ip_address = true
+
+  metadata_options {
+    http_tokens = "required"
+  }
+
+  root_block_device {
+    encrypted = true
+  }
 
   user_data = <<-EOF
               #!/bin/bash
