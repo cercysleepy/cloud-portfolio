@@ -81,13 +81,6 @@ resource "aws_instance" "web" {
   tags = {
     Name = "day18-terraform-web"
   }
-  metadata_options {
-    http_tokens = "required"
-  }
-
-  root_block_device {
-    encrypted = true
-  }
 }
 
 output "web_url" {
